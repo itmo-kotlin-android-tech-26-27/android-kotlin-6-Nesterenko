@@ -2,6 +2,7 @@ package ru.performanceugc.lr3.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.performanceugc.lr3.domain.model.Brief
@@ -32,6 +33,12 @@ class BriefRulesTest {
     fun exactBudgetQualifiesAndHigherPriceDoesNot() {
         assertTrue(BriefRules.fitsBudget(brief, creator))
         assertFalse(BriefRules.fitsBudget(brief, creator.copy(price = Rubles(12_001))))
+    }
+
+    @Test
+    fun acceptsMaximumIntBudgetButRejectsOverflow() {
+        assertEquals(Rubles(Int.MAX_VALUE), BriefRules.parseBudget(" 2147483647 "))
+        assertNull(BriefRules.parseBudget("2147483648"))
     }
 
     @Test
